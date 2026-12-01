@@ -1,37 +1,110 @@
-# DOM u JavaScriptu — materijal za učenike
+# BOM i DOM u JavaScriptu 
 
 Web programiranje · 3. razred, smer IT · Nov 26, 2026 · @Vanja
 
-## 1. Šta je DOM
+## 1. BOM i DOM: šta je šta
 
-**DOM (Document Object Model) je stablo objekata koje pregledač napravi od HTML-a stranice.** JavaScript preko DOM-a čita i menja stranicu: tekst, slike i stilove, a može i da dodaje i briše elemente.
+**JavaScript u pregledaču radi sa dve stvari: sa prozorom pregledača (BOM) i sa stranicom koja se u njemu prikazuje (DOM).**
 
-Kad pregledač učita HTML fajl, u memoriji napravi model stranice. Na ekranu se uvek prikazuje taj model, a ne sam fajl. Zato važi sledeće:
+&#91;embedded content: BOM i DOM · objekti u prozoru pregledača\]
 
-- kad JavaScript promeni DOM, promena se odmah vidi na stranici;
-- HTML fajl na disku ili serveru ostaje isti, pa posle osvežavanja stranice (F5) promene nestaju.
+Sve u velikom okviru pripada objektu `window`. Označeni deo, `document`, jeste DOM.
 
-Sama skraćenica objašnjava pojam:
-
-| Slovo | Reč | Značenje |
+|  | BOM | DOM |
 | --- | --- | --- |
-| D | Document | cela veb-stranica, onakva kakvu ju je pregledač učitao |
-| O | Object | svaki tag postaje objekat sa svojstvima (tekst, klase, stil) i metodama |
-| M | Model | objekti su povezani u stablo: roditelji, deca, braća i sestre |
+| Pun naziv | Browser Object Model | Document Object Model |
+| Šta opisuje | prozor pregledača | stranicu (HTML) |
+| Glavni objekat | `window` | `document` |
+| Primeri | `alert()`, `location`, `history`, `navigator`, `screen` | `getElementById()`, `textContent`, `style` |
 
-U JavaScriptu do DOM-a stižemo preko objekta `document`. Otvori bilo koju stranicu, pritisni F12, izaberi karticu Console i probaj:
+DOM je deo BOM-a: objekat `document` nalazi se u objektu `window`. Zato je `window.document` isto što i `document`.
+
+## 2. Kako radimo: konzola pregledača
+
+**U ovoj lekciji JavaScript kucamo u konzoli pregledača i odmah vidimo rezultat.**
+
+1. Otvori stranicu i pritisni F12 (ili desni klik → Inspect / Pregledaj).
+2. Izaberi karticu Console.
+3. Otkucaj naredbu i pritisni Enter. Rezultat se odmah ispiše.
+4. Strelicom ↑ vraćaš prethodnu naredbu, pa ne moraš sve da kucaš ponovo.
+
+U konzoli je dovoljno da napišeš `document.title` i vrednost se ispiše. Kad isti kod pišeš u .js fajlu, rezultat vidiš samo ako koristiš `console.log(document.title)`.
+
+Ako Chrome ne dozvoli da nalepiš kod u konzolu, otkucaj `allow pasting` i pritisni Enter.
+
+**Zapamti:** promene napravljene iz konzole su privremene. Kad osvežiš stranicu (F5), sve je opet kao u HTML fajlu.
+
+## 3. BOM: rad sa prozorom pregledača
+
+**Sve što se tiče prozora pregledača nalazi se u objektu `window`.** U njemu su i objekti `location`, `history`, `navigator` i `screen`.
+
+### Objekat window
 
 ```js
-document.title                           // naslov stranice
-document.body                            // element <body>
-document.body.style.background = "pink"; // promeni boju pozadine
+window.innerWidth        // širina prozora u px
+window.innerHeight       // visina prozora u px
+
+window.alert("Zdravo!")  // isto što i:
+alert("Zdravo!")
 ```
 
-**Zapamti:** DOM nije deo samog jezika JavaScript, nego ga JavaScriptu nudi pregledač. Zato u Node.js-u ne postoji objekat `document`.
+Reč `window.` može da se izostavi, pa pišemo kraće: `alert()` umesto `window.alert()`.
 
-## 2. DOM stablo i čvorovi
+### Prozorčići: alert, confirm i prompt
 
-**Svaki tag napisan unutar drugog taga postaje njegovo dete u stablu.** Na vrhu stabla je koren, objekat `document`. Pogledaj ovaj HTML i stablo koje pregledač od njega napravi:
+| Naredba | Šta prikaže | Šta vraća |
+| --- | --- | --- |
+| `alert("Poruka")` | poruku i dugme OK | ništa |
+| `confirm("Pitanje?")` | pitanje, OK i Otkaži | `true` (OK) ili `false` (Otkaži) |
+| `prompt("Pitanje?")` | pitanje i polje za unos | upisani tekst, ili `null` za Otkaži |
+
+```js
+const ime = prompt("Kako se zoveš?");
+alert("Zdravo, " + ime + "!");
+```
+
+`prompt` uvek vraća tekst, čak i kad korisnik upiše broj. Za računanje ga pretvori u broj:
+
+```js
+const godina = prompt("Koje godine si rođen?");
+godina + 1           // "2008" + 1 daje "20081"
+Number(godina) + 1   // 2009
+```
+
+### location i history
+
+`location` je adresa otvorene stranice, a `history` istorija stranica posećenih u ovoj kartici.
+
+```js
+location.href           // cela adresa stranice
+location.hostname       // samo domen, npr. www.google.com
+location.reload()       // ponovo učitaj stranicu
+location.href = "https://www.google.com"   // idi na drugu adresu
+
+history.back()          // kao dugme Nazad
+history.forward()       // kao dugme Napred
+```
+
+Kad je stranica otvorena iz fajla (adresa počinje sa `file:///`), `location.hostname` je prazan. Isprobaj ga na pravom sajtu.
+
+### navigator i screen
+
+```js
+navigator.language      // jezik pregledača, npr. "sr" ili "en-US"
+navigator.onLine        // true ako ima interneta
+navigator.userAgent     // opis pregledača i operativnog sistema
+
+screen.width            // širina ekrana u px, npr. 1920
+screen.height           // visina ekrana u px, npr. 1080
+```
+
+`screen.width` je širina celog monitora i ne menja se kad smanjiš prozor. `window.innerWidth` je širina dela prozora u kome je stranica i menja se zajedno sa prozorom.
+
+## 4. DOM: stranica kao stablo
+
+**DOM (Document Object Model) je stablo objekata koje pregledač napravi od HTML-a stranice.** Na ekranu se uvek prikazuje DOM, a ne HTML fajl. Kad JavaScript promeni DOM, promena se odmah vidi.
+
+Svaki tag postaje objekat (element), a tag napisan unutar drugog taga postaje njegovo dete. Na vrhu stabla je objekat `document`, preko koga JavaScript stiže do svih elemenata. Pogledaj ovaj HTML i stablo koje pregledač od njega napravi:
 
 ```html
 <!DOCTYPE html>
@@ -53,351 +126,111 @@ document.body.style.background = "pink"; // promeni boju pozadine
 
 Uvlačenje u kodu odgovara nivoima u stablu. Tekst unutar taga je poseban, tekstualni čvor (isprekidani okvir).
 
-U stablu postoje tri vrste čvorova koje treba da razlikuješ:
+## 5. Pronalaženje elemenata po id-u i klasi
 
-- **Element čvor** — svaki HTML tag (`<body>`, `<h1>`, `<li>`). Sa njima radimo najčešće.
-- **Tekstualni čvor** — tekst unutar taga, na primer „Dobrodošli“ unutar `<h1>`.
-- **Koren** — objekat `document`, vrh stabla. Odatle počinje svaka pretraga.
+**Pre nego što promeniš element, moraš da ga pronađeš.** Za početak učimo dva načina: po id-u i po klasi.
 
-Odnose između čvorova opisujemo kao u porodici. Engleske nazive treba da znaš jer se pojavljuju u imenima svojstava.
+| Metoda | Šta traži | Šta vraća | Ako takvog nema |
+| --- | --- | --- | --- |
+| `document.getElementById("naslov")` | element sa id="naslov" | jedan element | `null` |
+| `document.getElementsByClassName("znamenitost")` | sve elemente sa klasom znamenitost | kolekciju elemenata | praznu kolekciju |
 
-| Odnos | Primer iz našeg stabla |
-| --- | --- |
-| roditelj (parent) | `<body>` je roditelj od `<h1>` |
-| dete (child) | `<h1>` i `<ul>` su deca od `<body>` |
-| brat/sestra (sibling) | `<head>` i `<body>` imaju istog roditelja |
-| potomak (descendant) | `<li>` je potomak od `<body>` (dete deteta) |
-| predak (ancestor) | `<html>` je predak svih elemenata |
+### Podsetnik: id i class
 
-To isto stablo možeš da vidiš u pregledaču: F12, kartica Elements. Klikom na trouglić otvaraš granu stabla.
-
-## 3. Pronalaženje elemenata
-
-**Pre nego što promeniš element, moraš da ga pronađeš.** Za to služe metode objekta `document`. Mi ćemo najčešće koristiti `querySelector` i `querySelectorAll`, jer rade sa CSS selektorima koje već znaš.
-
-| Metoda | Šta traži | Šta vraća |
-| --- | --- | --- |
-| `getElementById("naslov")` | element sa id="naslov" | jedan element ili `null` |
-| `getElementsByClassName("stavka")` | sve elemente sa klasom stavka | HTMLCollection (živa lista) |
-| `getElementsByTagName("li")` | sve `<li>` elemente | HTMLCollection (živa lista) |
-| `querySelector(".stavka")` | prvi element koji odgovara CSS selektoru | jedan element ili `null` |
-| `querySelectorAll(".stavka")` | sve elemente koji odgovaraju selektoru | NodeList (statična lista) |
-
-Ime metode pišeš tačno ovako. JavaScript razlikuje velika i mala slova, pa `getElementByID` ne postoji.
-
-### querySelector i CSS selektori
-
-Selektor pišeš isto kao u CSS fajlu. Ako mu odgovara više elemenata, `querySelector` vraća samo prvi.
-
-```js
-document.querySelector("#naslov");            // element sa id="naslov"
-document.querySelector(".stavka");            // prvi element sa klasom stavka
-document.querySelector("p");                  // prvi paragraf
-document.querySelector("nav a");              // prvi link unutar <nav>
-document.querySelector("input[type='text']"); // prvo tekstualno polje
-document.querySelectorAll("li.vazno");        // SVI <li> sa klasom vazno
+```html
+<h1 id="naslov">Moj omiljeni grad</h1>
+<ul>
+  <li class="znamenitost">Tvrđava</li>
+  <li class="znamenitost">Muzej</li>
+  <li class="znamenitost">Park</li>
+</ul>
 ```
 
-**Pazi:** `querySelector("naslov")` ne traži id, nego tag `<naslov>`, i vratiće `null`. Za id piši tarabu (`#naslov`), a za klasu tačku (`.stavka`).
+- **id** — isti id sme da ima samo jedan element na stranici.
+- **class** — istu klasu može da ima više elemenata.
 
-### Jedan element ili lista?
-
-`querySelector` vraća jedan element, a `querySelectorAll` listu elemenata (NodeList). Lista ima svojstvo `length` i metodu `forEach`.
+### Element po id-u: getElementById
 
 ```js
-// jedan element
-const naslov = document.querySelector("h1");
-naslov.textContent = "Zdravo!";
+const naslov = document.getElementById("naslov");
 
-// lista elemenata
-const stavke = document.querySelectorAll("li");
-console.log(stavke.length);   // broj stavki
-
-stavke.forEach(function (li) {
-  li.style.color = "blue";
-});
+naslov.textContent                  // pročitaj tekst
+naslov.textContent = "Novi Sad";    // promeni tekst
+naslov.style.color = "darkblue";    // promeni boju
 ```
 
-Lista nema stil, pa `stavke.style.color = "blue"` ne radi. Kroz listu moraš da prođeš petljom i menjaš svaki element posebno.
+- Id se piše bez tarabe: `getElementById("naslov")`, a ne `("#naslov")`. Taraba se piše samo u CSS-u.
+- Ime metode piše se tačno ovako: `getElementById`, sa malim d u Id. Jedno pogrešno slovo daje grešku.
+- Pronađeni element čuvamo u konstanti, da ga ne bismo tražili svaki put iznova.
 
-Lista koju vraćaju `getElementsByClassName` i `getElementsByTagName` (HTMLCollection) nema `forEach`. Kroz nju prolaziš običnom `for` petljom:
+### Elementi po klasi: getElementsByClassName
 
 ```js
-const stavke = document.getElementsByTagName("li");
-for (let i = 0; i < stavke.length; i++) {
-  stavke[i].style.color = "blue";
+const znamenitosti = document.getElementsByClassName("znamenitost");
+
+znamenitosti.length                            // koliko ih ima: 3
+znamenitosti[0]                                // prvi element (brojimo od 0)
+znamenitosti[2].textContent = "Gradski park";  // promeni treći
+```
+
+- U imenu je **Elements**, sa s, jer metoda vraća više elemenata.
+- Klasa se piše bez tačke: `("znamenitost")`, a ne `(".znamenitost")`.
+- Elementi u kolekciji su numerisani od 0, isto kao u nizu.
+
+### Svi elementi odjednom: for petlja
+
+Kolekcija nema svoj stil, pa naredba `znamenitosti.style.color = "green"` javlja grešku. Stil ima svaki element posebno, zato kroz kolekciju prolazimo petljom:
+
+```js
+const znamenitosti = document.getElementsByClassName("znamenitost");
+
+for (let i = 0; i < znamenitosti.length; i++) {
+  znamenitosti[i].style.color = "green";
 }
 ```
 
-**Savet:** element koji koristiš više puta pronađi jednom i sačuvaj ga u konstantu (`const naslov = …`). Kod je brži i pregledniji.
+## 6. Menjanje teksta i izgleda
 
-## 4. Menjanje sadržaja, atributa i izgleda
+**Kad imaš element, tekst mu menjaš preko `textContent`, a izgled preko `style`.**
 
-**Kad imaš element, menjaš ga preko njegovih svojstava i metoda.** Isto svojstvo služi i za čitanje i za upisivanje vrednosti.
-
-### Sadržaj elementa
+### Tekst: textContent i innerHTML
 
 ```js
-const poruka = document.querySelector("#poruka");
+const opis = document.getElementById("opis");
 
-console.log(poruka.textContent);                 // čitanje
-poruka.textContent = "Podaci su sačuvani";       // samo tekst
-poruka.innerHTML = "<b>Podaci</b> su sačuvani";  // tumači HTML tagove
+opis.textContent = "Grad na <b>Dunavu</b>";   // tagovi se vide kao tekst
+opis.innerHTML = "Grad na <b>Dunavu</b>";     // reč Dunavu je podebljana
 ```
 
 | Svojstvo | Šta radi | Kada ga koristiš |
 | --- | --- | --- |
-| `textContent` | čita i upisuje čist tekst; tagovi se prikažu kao obični znaci | po pravilu, uvek kad menjaš tekst |
-| `innerText` | kao `textContent`, ali vraća samo tekst koji se vidi na ekranu | kad ti treba baš vidljiv tekst |
+| `textContent` | čita i upisuje čist tekst | kad god menjaš tekst |
 | `innerHTML` | čita i upisuje HTML; pregledač tumači tagove | samo za HTML koji si sam napisao |
 
-**Bezbednost:** nikad ne ubacuj tekst koji je uneo korisnik preko `innerHTML`. Ako korisnik upiše HTML sa skriptom, pregledač će je izvršiti (napad se zove XSS). Tekst korisnika uvek upisuj preko `textContent`.
+**Bezbednost:** tekst koji je upisao korisnik (na primer iz `prompt`-a) nikad ne ubacuj preko `innerHTML`. Ako korisnik upiše HTML sa skriptom, pregledač će je izvršiti (napad se zove XSS). Takav tekst uvek upisuj preko `textContent`.
 
-### Atributi
-
-Atribute čitaš, postavljaš i brišeš metodama `getAttribute`, `setAttribute` i `removeAttribute`. Česte atribute (`src`, `href`, `alt`, `id`) možeš da menjaš i direktno, kao svojstvo.
+### Izgled: style
 
 ```js
-const slika = document.querySelector("#logo");
+const kutija = document.getElementById("kutija");
 
-slika.setAttribute("src", "macka.png");
-console.log(slika.getAttribute("alt"));
-slika.removeAttribute("title");
+kutija.style.color = "white";
+kutija.style.backgroundColor = "teal";   // CSS: background-color
+kutija.style.fontSize = "24px";          // CSS: font-size
+kutija.style.display = "none";           // sakrij element
+kutija.style.display = "block";          // ponovo ga prikaži
 
-slika.src = "macka.png";   // kraći zapis, isto radi
-slika.alt = "Mačka";
+document.body.style.backgroundColor = "lightyellow";   // pozadina cele stranice
 ```
 
-### Vrednost polja forme
+- Ime CSS svojstva sa crticom piše se spojeno, a sledeća reč počinje velikim slovom: `font-size` postaje `fontSize`. Takav zapis zove se camelCase.
+- Vrednost je uvek tekst pod navodnicima, sa jedinicom: `"24px"`, a ne `24`.
 
-Ono što je korisnik upisao u `<input>` čitaš preko svojstva `value`, a ne preko `textContent`.
+## 7. Primer: BOM i DOM zajedno
 
-```js
-const unos = document.querySelector("#ime");
+**Stranica pita korisnika za ime, upisuje ga u naslov, prikazuje širinu ekrana i boji napomene.** Ovo je jedini primer u lekciji koji pišemo u fajlovima, a ne u konzoli.
 
-console.log(unos.value);   // šta je korisnik upisao
-unos.value = "";           // isprazni polje
-unos.disabled = true;      // isključi polje
-```
-
-`value` je uvek string, čak i kad korisnik upiše broj. Za računanje ga pretvori u broj: `Number(unos.value)`.
-
-### Izgled: style i classList
-
-Svojstvo `style` menja jedno CSS svojstvo direktno na elementu. Imena se pišu kao camelCase: `background-color` postaje `backgroundColor`. Vrednost je string i mora da ima jedinicu (`"32px"`, a ne `32`).
-
-```js
-const kutija = document.querySelector(".kutija");
-
-kutija.style.backgroundColor = "gold";
-kutija.style.fontSize = "32px";
-kutija.style.display = "none";   // sakrij element
-```
-
-Svojstvo `classList` dodaje i uklanja CSS klase. Izgled ostaje opisan u CSS fajlu, pa je ovo bolji način.
-
-```js
-kutija.classList.add("aktivna");
-kutija.classList.remove("skrivena");
-kutija.classList.toggle("tamna");       // ima je: ukloni; nema je: dodaj
-kutija.classList.contains("aktivna");   // true ili false
-```
-
-**Pravilo dobre prakse:** JavaScript menja klasu, a CSS odlučuje kako ta klasa izgleda. Primer tamne teme:
-
-```css
-/* stil.css */
-.tamna {
-  background: #222;
-  color: white;
-}
-```
-
-```js
-// skripta.js
-const dugme = document.querySelector("#tema");
-dugme.addEventListener("click", function () {
-  document.body.classList.toggle("tamna");
-});
-```
-
-## 5. Kreiranje, ubacivanje i brisanje elemenata
-
-**Novi element praviš u tri koraka: napravi, popuni, ubaci.** Dok ga ne ubaciš u stablo, element postoji samo u memoriji i ne vidi se na stranici.
-
-1. **Napravi** — `document.createElement("li")` pravi novi, prazan element.
-2. **Popuni** — dodaj mu tekst, klasu ili atribute, isto kao postojećem elementu.
-3. **Ubaci** — `roditelj.append(element)` ga stavlja u stablo. Tek tada se vidi.
-
-```js
-const lista = document.querySelector("#kupovina");
-
-const li = document.createElement("li");   // 1. napravi
-li.textContent = "Mleko";                  // 2. popuni
-li.classList.add("stavka");
-lista.append(li);                          // 3. ubaci
-```
-
-Ako te korake staviš u petlju, od niza podataka dobijaš celu listu:
-
-```js
-const namirnice = ["Mleko", "Hleb", "Jaja"];
-const lista = document.querySelector("#kupovina");
-
-namirnice.forEach(function (naziv) {
-  const li = document.createElement("li");
-  li.textContent = naziv;
-  lista.append(li);
-});
-```
-
-### Gde ubaciti, kako obrisati
-
-| Metoda | Šta radi |
-| --- | --- |
-| `roditelj.append(el)` | dodaje `el` kao poslednje dete roditelja |
-| `roditelj.prepend(el)` | dodaje `el` kao prvo dete roditelja |
-| `el.before(novi)` | ubacuje `novi` ispred `el` |
-| `el.after(novi)` | ubacuje `novi` iza `el` |
-| `el.remove()` | briše `el` sa stranice |
-
-```js
-const prva = document.querySelector("li");
-prva.remove();   // prva stavka nestaje sa stranice
-```
-
-Ako metodi `append` proslediš element koji je već na stranici, on se premešta na novo mesto, a ne kopira.
-
-U starijim primerima na internetu srećeš metode `appendChild`, `insertBefore` i `removeChild`. Rade isto, samo se duže pišu.
-
-## 6. Kretanje kroz stablo
-
-**Od jednog elementa možeš da dođeš do njegovog roditelja, dece i braće, bez nove pretrage.** Svako od ovih svojstava vraća element, ili `null` ako tamo nema ničega.
-
-| Svojstvo | Vodi do |
-| --- | --- |
-| `el.parentElement` | roditelja |
-| `el.children` | sve dece (HTMLCollection) |
-| `el.firstElementChild` | prvog deteta |
-| `el.lastElementChild` | poslednjeg deteta |
-| `el.nextElementSibling` | sledećeg brata/sestre |
-| `el.previousElementSibling` | prethodnog brata/sestre |
-
-```js
-const lista = document.querySelector("ul");
-
-console.log(lista.parentElement);       // roditelj, npr. <body>
-console.log(lista.children.length);     // broj stavki u listi
-console.log(lista.firstElementChild);   // prvi <li>
-console.log(lista.nextElementSibling);  // element posle liste
-```
-
-Ovo je korisno kad dugme treba da obriše red u kome se nalazi: `dugme.parentElement.remove()`.
-
-Koristi svojstva sa rečju **Element** u imenu. Slična svojstva `parentNode`, `childNodes` i `nextSibling` vraćaju i tekstualne čvorove, a to su često samo razmaci i novi redovi iz HTML-a.
-
-## 7. Događaji
-
-**Događaj je nešto što se desi na stranici: klik, kucanje, slanje forme.** Na događaj reaguješ funkcijom za obradu događaja, koju elementu dodeliš metodom `addEventListener`.
-
-```js
-element.addEventListener("vrsta događaja", funkcija);
-```
-
-Funkcija se ne izvršava odmah, nego svaki put kad se događaj desi. Primer: brojač klikova.
-
-```js
-const dugme = document.querySelector("#dugme");
-const brojac = document.querySelector("#brojac");
-let klikovi = 0;
-
-dugme.addEventListener("click", function () {
-  klikovi++;
-  brojac.textContent = klikovi;
-});
-```
-
-| Događaj | Kada se desi |
-| --- | --- |
-| `click` | klik mišem |
-| `input` | svaka promena teksta u polju |
-| `change` | promena izbora (select, checkbox) |
-| `submit` | slanje forme |
-| `keydown` | pritisak tastera |
-| `mouseover` | miš pređe preko elementa |
-
-Događaj `input` se dešava pri svakom otkucanom slovu, pa stranica može da reaguje dok korisnik kuca:
-
-```js
-const ime = document.querySelector("#ime");
-const pozdrav = document.querySelector("#pozdrav");
-
-ime.addEventListener("input", function () {
-  pozdrav.textContent = "Zdravo, " + ime.value + "!";
-});
-```
-
-### Funkciju prosledi bez zagrada
-
-Ako funkciju imaš sa imenom, proslediš je bez zagrada. Sa zagradama se ona izvrši odmah, a ne na klik.
-
-```js
-function pozdravi() {
-  alert("Zdravo!");
-}
-
-dugme.addEventListener("click", pozdravi);     // ispravno
-dugme.addEventListener("click", pozdravi());   // greška: izvrši se odmah
-```
-
-### Objekat događaja
-
-Funkcija za obradu događaja može da primi parametar, obično nazvan `e`. U njemu su podaci o događaju: `e.target` je element na kome se događaj desio, a `e.key` taster koji je pritisnut.
-
-```js
-const unos = document.querySelector("#unos");
-
-unos.addEventListener("keydown", function (e) {
-  if (e.key === "Enter") {
-    console.log("Pritisnut je Enter, a polje je", e.target);
-  }
-});
-```
-
-Kod forme, `e.preventDefault()` u funkciji za događaj `submit` sprečava ponovno učitavanje stranice.
-
-## 8. Gde postaviti `<script>`
-
-**Skripta može da pronađe element tek kad ga je pregledač pročitao iz HTML-a.** Ako se skripta izvrši ranije, `querySelector` vraća `null`, a sledeći red javlja grešku:
-
-```
-TypeError: Cannot read properties of null (reading 'textContent')
-```
-
-Postoje dva ispravna rešenja. U primerima koristimo drugo.
-
-**Rešenje 1:** tag `<script>` stavi na kraj, neposredno pre `</body>`.
-
-```html
-<body>
-  <h1 id="naslov">Zdravo</h1>
-  <script src="skripta.js"></script>
-</body>
-```
-
-**Rešenje 2:** tag `<script>` ostavi u `<head>` i dodaj mu atribut `defer`. Pregledač tada preuzme skriptu odmah, ali je izvrši tek kad pročita ceo HTML.
-
-```html
-<head>
-  <script src="skripta.js" defer></script>
-</head>
-```
-
-## 9. Kompletan primer: lista zadataka
-
-**Aplikacija koristi sve iz ove lekcije: pronalazi elemente, pravi nove, menja klase i reaguje na klik.** Upišeš zadatak i klikneš Dodaj, pa se zadatak pojavi u listi. Klik na zadatak ga precrta, a drugi klik vraća nazad.
-
-Napravi folder `lista-zadataka` i u njemu tri fajla. Kad ih sačuvaš, otvori `index.html` u pregledaču.
+Napravi folder `bom-dom` i u njemu dva fajla. Kad ih sačuvaš, otvori `index.html` u pregledaču.
 
 **index.html**
 
@@ -406,173 +239,135 @@ Napravi folder `lista-zadataka` i u njemu tri fajla. Kad ih sačuvaš, otvori `i
 <html lang="sr">
 <head>
   <meta charset="UTF-8">
-  <title>Moji zadaci</title>
-  <link rel="stylesheet" href="stil.css">
-  <script src="zadaci.js" defer></script>
+  <title>BOM i DOM</title>
 </head>
 <body>
-  <h1>Moji zadaci</h1>
-  <input id="unos" type="text" placeholder="Novi zadatak">
-  <button id="dodaj">Dodaj</button>
-  <ul id="lista"></ul>
+  <h1 id="pozdrav">Zdravo!</h1>
+  <p>Širina ekrana: <span id="sirina"></span> px</p>
+  <p class="napomena">Prva napomena.</p>
+  <p class="napomena">Druga napomena.</p>
+  <script src="skripta.js"></script>
 </body>
 </html>
 ```
 
-**stil.css**
-
-```css
-body {
-  font-family: Arial, sans-serif;
-  max-width: 500px;
-  margin: 40px auto;
-}
-
-li {
-  cursor: pointer;
-  padding: 6px 0;
-}
-
-.gotovo {
-  text-decoration: line-through;
-  color: gray;
-}
-```
-
-**zadaci.js**
+**skripta.js**
 
 ```js
-const unos = document.querySelector("#unos");       // 1
-const dugme = document.querySelector("#dodaj");
-const lista = document.querySelector("#lista");
+// 1. BOM: pitamo korisnika za ime
+const ime = prompt("Kako se zoveš?");
 
-dugme.addEventListener("click", function () {      // 2
-  const tekst = unos.value.trim();                  // 3
-  if (tekst === "") return;
+// 2. DOM: upisujemo ime u naslov (ako ga je upisao)
+const naslov = document.getElementById("pozdrav");
+if (ime) {
+  naslov.textContent = "Zdravo, " + ime + "!";
+}
 
-  const li = document.createElement("li");          // 4
-  li.textContent = tekst;
-  li.addEventListener("click", function () {
-    li.classList.toggle("gotovo");
-  });
-  lista.append(li);
-  unos.value = "";                                  // 5
-});
+// 3. BOM + DOM: širina ekrana na stranici
+document.getElementById("sirina").textContent = screen.width;
+
+// 4. DOM: bojimo sve napomene
+const napomene = document.getElementsByClassName("napomena");
+for (let i = 0; i < napomene.length; i++) {
+  napomene[i].style.color = "darkorange";
+}
 ```
 
-Kako kod radi, po označenim redovima:
+Na šta obratiti pažnju:
 
-1. Elemente koje ćemo koristiti pronađemo jednom, na početku.
-2. Funkcija za obradu klika na dugme Dodaj.
-3. Pročitamo unos; `trim()` skida razmake sa početka i kraja. Ako je polje prazno, `return` prekida funkciju i ništa se ne dodaje.
-4. Napravimo `<li>`, upišemo tekst preko `textContent` i dodamo mu klik koji uključuje i isključuje klasu `gotovo`. Zatim ga ubacimo u listu.
-5. Ispraznimo polje za sledeći zadatak.
+- **`if (ime)`** — ako korisnik klikne Otkaži, `prompt` vraća `null`, a ako ništa ne upiše, vraća prazan tekst. U oba slučaja naslov ostaje „Zdravo!“.
+- **Tag `<script>` je na kraju**, neposredno pre `</body>`. Pregledač čita HTML odozgo nadole, pa kad stigne do skripte, svi elementi iznad nje već postoje. Da je skripta u `<head>`, `getElementById` bi vratio `null`.
 
-Lista je u HTML-u prazna, sve stavke pravi JavaScript. Klasa `.gotovo` postoji u CSS-u od početka, a JavaScript je samo uključuje i isključuje.
+## 8. Česte greške
 
-## 10. Česte greške
-
-**Kad nešto ne radi, prvo otvori konzolu (F12 → Console) i pročitaj poruku.** `null` znači da element nije pronađen, a „is not a function“ da je ime metode pogrešno napisano.
+**Kad nešto ne radi, pročitaj poruku u konzoli.** `null` ili prazna kolekcija znače da element nije pronađen, a „is not a function“ da je ime metode pogrešno napisano.
 
 | Napisano | Šta se desi | Ispravno |
 | --- | --- | --- |
-| `getElementByID("naslov")` | greška: „… is not a function“ | `getElementById` — tačno tim slovima |
-| `querySelector("naslov")` za id | vraća `null` | `querySelector("#naslov")` |
-| `stavke.style.color = "red"` na listi | ništa se ne promeni | `stavke.forEach(…)` i menjaj svaki element |
-| `addEventListener("click", obradi())` | funkcija se izvrši odmah, a ne na klik | `addEventListener("click", obradi)` |
-| `<script>` u `<head>` bez `defer` | „Cannot read properties of null“ | dodaj `defer` ili skriptu stavi na kraj `<body>` |
-| `createElement` bez `append` | element se ne vidi | `lista.append(li)` |
-| `textContent` na polju `<input>` | dobijaš prazan string | `unos.value` |
-| tekst korisnika preko `innerHTML` | rizik od XSS napada | `textContent` |
+| `getElementByID("naslov")` | greška: „… is not a function“ | `getElementById` — Id sa malim d |
+| `getElementById("#naslov")` | vraća `null` | `getElementById("naslov")` — bez tarabe |
+| `getElementByClassName("stavka")` | greška: „… is not a function“ | `getElementsByClassName` — sa s |
+| `getElementsByClassName(".stavka")` | prazna kolekcija (length je 0) | `getElementsByClassName("stavka")` — bez tačke |
+| `stavke.style.color = "red"` (kolekcija) | greška: „Cannot set properties of undefined“ | petljom: `stavke[i].style.color = "red"` |
+| `kutija.style.font-size = "20px"` | greška: „Invalid left-hand side in assignment“ | `kutija.style.fontSize = "20px"` |
+| `kutija.style.fontSize = 20` | ništa se ne promeni | `kutija.style.fontSize = "20px"` |
+| `prompt(…)` pa `godina + 1` | `"2008" + 1` daje `"20081"` | `Number(godina) + 1` |
 
-## 11. Pitanja za proveru znanja
+## 9. Pitanja za proveru znanja
 
 Odgovori u svesci, svojim rečima. Ako ne znaš odgovor, vrati se na deo lekcije naveden u zagradi.
 
-1. Šta je DOM i ko ga pravi? (deo 1)
-2. Zašto promena koju napraviš u konzoli nestane posle osvežavanja stranice? (deo 1)
-3. Ko je roditelj, a ko su deca elementa `<body>` u primeru iz dela 2? (deo 2)
-4. Koja je razlika između `querySelector` i `querySelectorAll`? (deo 3)
-5. Šta vraća `document.querySelector(".stavka")` ako na stranici ima pet takvih elemenata? A ako nema nijednog? (deo 3)
-6. Zašto je `textContent` bezbedniji od `innerHTML`? (deo 4)
-7. Kako se u JavaScriptu zove CSS svojstvo `font-size`? (deo 4)
-8. Šta radi `classList.toggle("tamna")`? (deo 4)
-9. Šta moraš da uradiš da bi se novi element video na stranici? (deo 5)
-10. Zašto u `addEventListener("click", obradi)` pišemo `obradi` bez zagrada? (deo 7)
-11. Navedi dva razloga zbog kojih `querySelector` može da vrati `null`. (delovi 3 i 8)
+1. Šta je BOM, a šta DOM? (deo 1)
+2. Koji je glavni objekat BOM-a, a koji DOM-a? (deo 1)
+3. Zašto promena napravljena u konzoli nestane posle osvežavanja stranice? (deo 2)
+4. Šta vraća `confirm` kad korisnik klikne OK, a šta kad klikne Otkaži? (deo 3)
+5. Šta vraća `prompt` ako korisnik upiše 15? A ako klikne Otkaži? (deo 3)
+6. Kako saznaš adresu stranice, a kako jezik pregledača? (deo 3)
+7. Koja je razlika između `screen.width` i `window.innerWidth`? (deo 3)
+8. Koja je razlika između `getElementById` i `getElementsByClassName`? (deo 5)
+9. Šta vraća `getElementById` ako na stranici nema elementa sa tim id-om? (deo 5)
+10. Zašto `stavke.style.color = "red"` ne radi kad su stavke dobijene po klasi? Kako se to radi ispravno? (deo 5)
+11. Zašto tekst koji je korisnik upisao ne ubacujemo preko `innerHTML`? (deo 6)
+12. Kako se u JavaScriptu piše CSS svojstvo `background-color`? (deo 6)
 
-## 12. Zadaci za vežbu
+## 10. Zadaci za vežbu
 
-**Zadaci idu od lakših ka težim, a zadatak 5 nastavlja kompletan primer sa časa.** Svaki zadatak radi u posebnom folderu, sa odvojenim HTML i JS fajlom. Posle svake promene sačuvaj fajl, osveži stranicu i pogledaj konzolu.
+**Vežbe 1 i 2 radiš u konzoli, a vežbu 3 u fajlovima.** Posle svake naredbe pogledaj šta se promenilo na stranici ili šta je ispisano u konzoli.
 
-### Zadatak 1 — Dobar dan, dobro veče (lak)
+### Vežba 1 — BOM u konzoli
 
-Početni kod, `index.html`:
+Otvori bilo koju stranicu, pa u konzoli:
+
+1. Prikaži `alert` sa svojim imenom i prezimenom.
+2. Pitaj `confirm`-om „Da li voliš JavaScript?“ i pogledaj šta vraća za OK, a šta za Otkaži.
+3. `prompt`-om pitaj za godinu rođenja i `alert`-om ispiši koliko imaš godina.
+4. Ispiši adresu stranice i jezik pregledača.
+5. Uporedi `screen.width` i `window.innerWidth`. Smanji prozor i ponovi.
+6. Otvori dve stranice jednu za drugom u istoj kartici, pa se naredbom vrati na prvu.
+7. `prompt`-om pitaj za ime grada, pa ga ispiši u poruci „Tvoj grad: …“.
+
+### Vežba 2 — DOM u konzoli
+
+Napravi fajl `vezba.html`, otvori ga u pregledaču i zadatke rešavaj u konzoli.
 
 ```html
 <!DOCTYPE html>
 <html lang="sr">
 <head>
   <meta charset="UTF-8">
-  <title>Zadatak 1</title>
-  <style>
-    .istaknuto { background: gold; padding: 8px; }
-  </style>
-  <script src="zadatak1.js" defer></script>
+  <title>Vežba: BOM i DOM</title>
 </head>
 <body>
-  <h1 id="naslov">Dobar dan</h1>
-  <p class="opis">Ovo je moja prva DOM stranica.</p>
-  <button id="promeni">Promeni</button>
+  <h1 id="naslov">Moj omiljeni grad</h1>
+  <p id="opis">Ovde ide kratak opis grada.</p>
+  <ul>
+    <li class="znamenitost">Tvrđava</li>
+    <li class="znamenitost">Muzej</li>
+    <li class="znamenitost">Park</li>
+  </ul>
+  <p class="napomena">Napomena 1: proveri radno vreme.</p>
+  <p class="napomena">Napomena 2: ponesi kartu.</p>
+  <div id="kutija">Kutija za vežbu stila</div>
+  <p id="info"></p>
 </body>
 </html>
 ```
 
-U fajlu `zadatak1.js` napiši kod tako da se posle klika na dugme:
+1. Promeni naslov u ime svog grada.
+2. U paragraf sa id-om `opis` upiši jednu rečenicu o tom gradu.
+3. Ispiši koliko ima elemenata sa klasom `znamenitost`.
+4. Oboji sve znamenitosti u plavo (petlja).
+5. Kutiji daj belu boju slova, zelenu pozadinu i slova od 24px.
+6. U paragraf `info` upiši širinu i visinu ekrana (BOM + DOM).
+7. Promeni tekst poslednje znamenitosti. Broj elemenata ne piši ručno, nego ga izračunaj preko `length`.
+8. Sakrij obe napomene (petlja i `display`).
+9. `prompt`-om pitaj za omiljenu boju na engleskom (npr. `pink`) i oboji pozadinu stranice tom bojom.
 
-- naslov promeni u „Dobro veče“;
-- paragrafu doda klasa `istaknuto`;
-- dugme isključi (svojstvo `disabled`).
+### Vežba 3 — Moja vizitkarta (fajlovi, teža)
 
-### Zadatak 2 — Prekidač sijalice (lak)
+Napravi stranicu `vizitkarta.html` sa naslovom `<h1 id="ime">`, tri paragrafa sa klasom `hobi` i paragrafom `<p id="ekran">`. Na kraj stranice, neposredno pre `</body>`, dodaj `<script src="vizitkarta.js"></script>`, a u fajlu `vizitkarta.js`:
 
-U folder stavi dve slike po izboru, `ugasena.png` i `upaljena.png`. Na stranici su slika i dugme:
-
-```html
-<img id="sijalica" src="ugasena.png" alt="Ugašena sijalica" width="200">
-<button id="prekidac">Upali</button>
-```
-
-Klik na dugme pali i gasi sijalicu: menja `src` i `alt` slike i tekst dugmeta („Upali“ / „Ugasi“). Pomoć: stanje pamti u promenljivoj `let upaljena = false;`.
-
-### Zadatak 3 — Lista iz niza (srednji)
-
-Na stranici je prazna lista `<ul id="predmeti"></ul>`, a u JS fajlu niz:
-
-```js
-const predmeti = ["Matematika", "Srpski jezik", "Web programiranje", "Engleski jezik", "Fizičko vaspitanje"];
-```
-
-- Za svaki predmet napravi `<li>` i ubaci ga u listu.
-- Stavka „Web programiranje“ dobija klasu `omiljeni`, koju sam definišeš u CSS-u.
-- Ispod liste napravi paragraf „Ukupno predmeta: 5“. Broj ne piši ručno, nego ga pročitaj iz liste (`children.length`).
-
-### Zadatak 4 — Brojač karaktera (srednji)
-
-```html
-<textarea id="poruka" rows="4" cols="40"></textarea>
-<p id="brojac">0 / 100</p>
-```
-
-Dok korisnik kuca (događaj `input`), paragraf pokazuje koliko je znakova upisano, npr. „37 / 100“. Kad broj pređe 100, paragraf dobija klasu `previse` (crvena boja), a kad se vrati ispod, klasa se uklanja. Pomoć: broj znakova je `poruka.value.length`.
-
-### Zadatak 5 — Proširi listu zadataka (teži)
-
-Pođi od kompletnog primera iz dela 9 i dodaj, redom:
-
-1. Svaka stavka dobija dugme „Obriši“ koje briše samo svoju stavku. Pomoć: dugme napravi sa `createElement("button")`, ubaci ga u `li`, a u njegovoj funkciji za obradu događaja pozovi `li.remove()`. Tekst zadatka upiši u poseban `<span>`, da ga dugme ne prekrije.
-2. Zadatak se dodaje i pritiskom na Enter u polju za unos. Pomoć: događaj `keydown` i `e.key === "Enter"`. Da ne bi pisao isti kod dva puta, dodavanje premesti u posebnu funkciju `dodajZadatak()`.
-3. Ispod liste piše „Preostalo: 3“ — broj stavki koje nisu precrtane. Pomoć: napiši funkciju koja prebroji stavke i pozivaj je posle svake promene.
-4. Dugme „Obriši završene“ uklanja sve precrtane stavke odjednom. Pomoć: `document.querySelectorAll(".gotovo")` i `forEach`.
-
-**Dodatno:** napravi dugme koje uključuje i isključuje tamnu temu cele stranice (primer je u delu 4).
+1. `prompt`-om pitaj za ime i upiši ga u naslov, ali samo ako je nešto upisano.
+2. `confirm`-om pitaj „Da li želiš tamnu pozadinu?“. Ako je odgovor OK, pozadinu stranice oboji tamno, a slova svetlo.
+3. Sve hobije oboji istom bojom i povećaj im slova (petlja).
+4. U paragraf `ekran` upiši širinu i visinu ekrana i jezik pregledača.
