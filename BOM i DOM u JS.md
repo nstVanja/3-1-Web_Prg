@@ -123,7 +123,7 @@ Svaki tag postaje objekat (element), a tag napisan unutar drugog taga postaje nj
 ```
 
 ![StabloDom](domStabloPrimera.png)
-&#91;DOM stablo primera · 6 nivoa\]
+&#91;DOM stablo primera · 6 nivoa
 
 Uvlačenje u kodu odgovara nivoima u stablu. Tekst unutar taga je poseban, tekstualni čvor (isprekidani okvir).
 
