@@ -145,7 +145,15 @@ for (let i = 0; i < znamenitosti.length; i++) {
 }
 ```
 
-## 6. Menjanje teksta i izgleda
+Ako želimo da pristupimo samo jednom određenom elementu niza (samo pod uslovom da znamo da on postoji):
+
+```js
+const znamenitosti = document.getElementsByClassName("znamenitost");
+znamenitosti[1].style.color = "red";
+znamenitosti[2].style.fontWeight = "bold";
+```
+
+## 5. Menjanje teksta i izgleda
 
 **Kad imaš element, tekst mu menjaš preko `textContent`, a izgled preko `style`.**
 
@@ -182,7 +190,7 @@ document.body.style.backgroundColor = "lightyellow";   // pozadina cele stranice
 - Ime CSS svojstva sa crticom piše se spojeno, a sledeća reč počinje velikim slovom: `font-size` postaje `fontSize`. Takav zapis zove se camelCase.
 - Vrednost je uvek tekst pod navodnicima, sa jedinicom: `"24px"`, a ne `24`.
 
-## 7. Primer: BOM i DOM zajedno
+## 6. Primer: BOM i DOM zajedno
 
 **Stranica pita korisnika za ime, upisuje ga u naslov, prikazuje širinu ekrana i boji napomene.** Ovo je jedini primer u lekciji koji pišemo u fajlovima, a ne u konzoli.
 
