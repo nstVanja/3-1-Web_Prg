@@ -6,7 +6,7 @@ Web programiranje · 3. razred, smer IT · Nov 26, 2026 · @Vanja
 
 **JavaScript u pregledaču radi sa dve stvari: sa prozorom pregledača (BOM) i sa stranicom koja se u njemu prikazuje (DOM).**
 
-&#91;embedded content: BOM i DOM · objekti u prozoru pregledača\]
+&#91;![StabloDom](objekti u prozoru pregledača.png)
 
 Sve u velikom okviru pripada objektu `window`. Označeni deo, `document`, jeste DOM.
 
@@ -67,38 +67,7 @@ alert("Zdravo, " + ime + "!");
 
 ```js
 const godina = prompt("Koje godine si rođen?");
-godina + 1           // "2008" + 1 daje "20081"
-Number(godina) + 1   // 2009
 ```
-
-### location i history
-
-`location` je adresa otvorene stranice, a `history` istorija stranica posećenih u ovoj kartici.
-
-```js
-location.href           // cela adresa stranice
-location.hostname       // samo domen, npr. www.google.com
-location.reload()       // ponovo učitaj stranicu
-location.href = "https://www.google.com"   // idi na drugu adresu
-
-history.back()          // kao dugme Nazad
-history.forward()       // kao dugme Napred
-```
-
-Kad je stranica otvorena iz fajla (adresa počinje sa `file:///`), `location.hostname` je prazan. Isprobaj ga na pravom sajtu.
-
-### navigator i screen
-
-```js
-navigator.language      // jezik pregledača, npr. "sr" ili "en-US"
-navigator.onLine        // true ako ima interneta
-navigator.userAgent     // opis pregledača i operativnog sistema
-
-screen.width            // širina ekrana u px, npr. 1920
-screen.height           // visina ekrana u px, npr. 1080
-```
-
-`screen.width` je širina celog monitora i ne menja se kad smanjiš prozor. `window.innerWidth` je širina dela prozora u kome je stranica i menja se zajedno sa prozorom.
 
 ## 4. DOM: stranica kao stablo
 
