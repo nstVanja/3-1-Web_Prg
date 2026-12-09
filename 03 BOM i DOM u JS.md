@@ -234,7 +234,6 @@ Napravi folder `dom` i u njemu fajl `index.html`, zatim otvori `index.html` u pr
 | `stavke.style.color = "red"` (kolekcija) | greška: „Cannot set properties of undefined“ | petljom: `stavke[i].style.color = "red"` |
 | `kutija.style.font-size = "20px"` | greška: „Invalid left-hand side in assignment“ | `kutija.style.fontSize = "20px"` |
 | `kutija.style.fontSize = 20` | ništa se ne promeni | `kutija.style.fontSize = "20px"` |
-| `prompt(…)` pa `godina + 1` | `"2008" + 1` daje `"20081"` | `Number(godina) + 1` |
 
 ## 8. Zadaci za vežbu
 
