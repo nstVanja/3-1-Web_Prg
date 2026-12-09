@@ -171,8 +171,6 @@ opis.innerHTML = "Grad na <b>Dunavu</b>";     // reč Dunavu je podebljana
 | `textContent` | čita i upisuje čist tekst | kad god menjaš tekst |
 | `innerHTML` | čita i upisuje HTML; pregledač tumači tagove | samo za HTML koji si sam napisao |
 
-**Bezbednost:** tekst koji je upisao korisnik (na primer iz `prompt`-a) nikad ne ubacuj preko `innerHTML`. Ako korisnik upiše HTML sa skriptom, pregledač će je izvršiti (napad se zove XSS). Takav tekst uvek upisuj preko `textContent`.
-
 ### Izgled: style
 
 ```js
@@ -188,13 +186,11 @@ document.body.style.backgroundColor = "lightyellow";   // pozadina cele stranice
 ```
 
 - Ime CSS svojstva sa crticom piše se spojeno, a sledeća reč počinje velikim slovom: `font-size` postaje `fontSize`. Takav zapis zove se camelCase.
-- Vrednost je uvek tekst pod navodnicima, sa jedinicom: `"24px"`, a ne `24`.
+- Vrednost je UVEK tekst pod navodnicima, sa jedinicom: `"24px"`, a ne `24`.
 
-## 6. Primer: BOM i DOM zajedno
+## 6. Primer: DOM
 
-**Stranica pita korisnika za ime, upisuje ga u naslov, prikazuje širinu ekrana i boji napomene.** Ovo je jedini primer u lekciji koji pišemo u fajlovima, a ne u konzoli.
-
-Napravi folder `bom-dom` i u njemu dva fajla. Kad ih sačuvaš, otvori `index.html` u pregledaču.
+Napravi folder `dom` i u njemu fajl `index.html`, zatim otvori `index.html` u pregledaču.
 
 **index.html**
 
@@ -207,42 +203,25 @@ Napravi folder `bom-dom` i u njemu dva fajla. Kad ih sačuvaš, otvori `index.ht
 </head>
 <body>
   <h1 id="pozdrav">Zdravo!</h1>
-  <p>Širina ekrana: <span id="sirina"></span> px</p>
   <p class="napomena">Prva napomena.</p>
   <p class="napomena">Druga napomena.</p>
-  <script src="skripta.js"></script>
+
+  <script>
+    // upisujemo ime u naslov 
+    const naslov = document.getElementById("pozdrav");    
+      naslov.textContent = "Zdravo, Marko";    
+
+    // bojimo sve napomene
+    const napomene = document.getElementsByClassName("napomena");
+    for (let i = 0; i < napomene.length; i++) {
+      napomene[i].style.color = "darkorange";
+    }
+  </script>
 </body>
 </html>
 ```
 
-**skripta.js**
-
-```js
-// 1. BOM: pitamo korisnika za ime
-const ime = prompt("Kako se zoveš?");
-
-// 2. DOM: upisujemo ime u naslov (ako ga je upisao)
-const naslov = document.getElementById("pozdrav");
-if (ime) {
-  naslov.textContent = "Zdravo, " + ime + "!";
-}
-
-// 3. BOM + DOM: širina ekrana na stranici
-document.getElementById("sirina").textContent = screen.width;
-
-// 4. DOM: bojimo sve napomene
-const napomene = document.getElementsByClassName("napomena");
-for (let i = 0; i < napomene.length; i++) {
-  napomene[i].style.color = "darkorange";
-}
-```
-
-Na šta obratiti pažnju:
-
-- **`if (ime)`** — ako korisnik klikne Otkaži, `prompt` vraća `null`, a ako ništa ne upiše, vraća prazan tekst. U oba slučaja naslov ostaje „Zdravo!“.
-- **Tag `<script>` je na kraju**, neposredno pre `</body>`. Pregledač čita HTML odozgo nadole, pa kad stigne do skripte, svi elementi iznad nje već postoje. Da je skripta u `<head>`, `getElementById` bi vratio `null`.
-
-## 8. Česte greške
+## 7. Česte greške
 
 **Kad nešto ne radi, pročitaj poruku u konzoli.** `null` ili prazna kolekcija znače da element nije pronađen, a „is not a function“ da je ime metode pogrešno napisano.
 
@@ -257,40 +236,9 @@ Na šta obratiti pažnju:
 | `kutija.style.fontSize = 20` | ništa se ne promeni | `kutija.style.fontSize = "20px"` |
 | `prompt(…)` pa `godina + 1` | `"2008" + 1` daje `"20081"` | `Number(godina) + 1` |
 
-## 9. Pitanja za proveru znanja
+## 8. Zadaci za vežbu
 
-Odgovori u svesci, svojim rečima. Ako ne znaš odgovor, vrati se na deo lekcije naveden u zagradi.
-
-1. Šta je BOM, a šta DOM? (deo 1)
-2. Koji je glavni objekat BOM-a, a koji DOM-a? (deo 1)
-3. Zašto promena napravljena u konzoli nestane posle osvežavanja stranice? (deo 2)
-4. Šta vraća `confirm` kad korisnik klikne OK, a šta kad klikne Otkaži? (deo 3)
-5. Šta vraća `prompt` ako korisnik upiše 15? A ako klikne Otkaži? (deo 3)
-6. Kako saznaš adresu stranice, a kako jezik pregledača? (deo 3)
-7. Koja je razlika između `screen.width` i `window.innerWidth`? (deo 3)
-8. Koja je razlika između `getElementById` i `getElementsByClassName`? (deo 5)
-9. Šta vraća `getElementById` ako na stranici nema elementa sa tim id-om? (deo 5)
-10. Zašto `stavke.style.color = "red"` ne radi kad su stavke dobijene po klasi? Kako se to radi ispravno? (deo 5)
-11. Zašto tekst koji je korisnik upisao ne ubacujemo preko `innerHTML`? (deo 6)
-12. Kako se u JavaScriptu piše CSS svojstvo `background-color`? (deo 6)
-
-## 10. Zadaci za vežbu
-
-**Vežbe 1 i 2 radiš u konzoli, a vežbu 3 u fajlovima.** Posle svake naredbe pogledaj šta se promenilo na stranici ili šta je ispisano u konzoli.
-
-### Vežba 1 — BOM u konzoli
-
-Otvori bilo koju stranicu, pa u konzoli:
-
-1. Prikaži `alert` sa svojim imenom i prezimenom.
-2. Pitaj `confirm`-om „Da li voliš JavaScript?“ i pogledaj šta vraća za OK, a šta za Otkaži.
-3. `prompt`-om pitaj za godinu rođenja i `alert`-om ispiši koliko imaš godina.
-4. Ispiši adresu stranice i jezik pregledača.
-5. Uporedi `screen.width` i `window.innerWidth`. Smanji prozor i ponovi.
-6. Otvori dve stranice jednu za drugom u istoj kartici, pa se naredbom vrati na prvu.
-7. `prompt`-om pitaj za ime grada, pa ga ispiši u poruci „Tvoj grad: …“.
-
-### Vežba 2 — DOM u konzoli
+### Vežba 1 — DOM u konzoli
 
 Napravi fajl `vezba.html`, otvori ga u pregledaču i zadatke rešavaj u konzoli.
 
@@ -299,7 +247,7 @@ Napravi fajl `vezba.html`, otvori ga u pregledaču i zadatke rešavaj u konzoli.
 <html lang="sr">
 <head>
   <meta charset="UTF-8">
-  <title>Vežba: BOM i DOM</title>
+  <title>Vežba: DOM</title>
 </head>
 <body>
   <h1 id="naslov">Moj omiljeni grad</h1>
@@ -317,21 +265,8 @@ Napravi fajl `vezba.html`, otvori ga u pregledaču i zadatke rešavaj u konzoli.
 </html>
 ```
 
-1. Promeni naslov u ime svog grada.
-2. U paragraf sa id-om `opis` upiši jednu rečenicu o tom gradu.
-3. Ispiši koliko ima elemenata sa klasom `znamenitost`.
-4. Oboji sve znamenitosti u plavo (petlja).
-5. Kutiji daj belu boju slova, zelenu pozadinu i slova od 24px.
-6. U paragraf `info` upiši širinu i visinu ekrana (BOM + DOM).
-7. Promeni tekst poslednje znamenitosti. Broj elemenata ne piši ručno, nego ga izračunaj preko `length`.
-8. Sakrij obe napomene (petlja i `display`).
-9. `prompt`-om pitaj za omiljenu boju na engleskom (npr. `pink`) i oboji pozadinu stranice tom bojom.
-
-### Vežba 3 — Moja vizitkarta (fajlovi, teža)
-
-Napravi stranicu `vizitkarta.html` sa naslovom `<h1 id="ime">`, tri paragrafa sa klasom `hobi` i paragrafom `<p id="ekran">`. Na kraj stranice, neposredno pre `</body>`, dodaj `<script src="vizitkarta.js"></script>`, a u fajlu `vizitkarta.js`:
-
-1. `prompt`-om pitaj za ime i upiši ga u naslov, ali samo ako je nešto upisano.
-2. `confirm`-om pitaj „Da li želiš tamnu pozadinu?“. Ako je odgovor OK, pozadinu stranice oboji tamno, a slova svetlo.
-3. Sve hobije oboji istom bojom i povećaj im slova (petlja).
-4. U paragraf `ekran` upiši širinu i visinu ekrana i jezik pregledača.
+1. U paragraf sa id-om `opis` upiši jednu rečenicu o tom gradu.
+2. Oboji sve znamenitosti u plavo (petlja).
+3. Kutiji daj belu boju slova, zelenu pozadinu i slova od 24px.
+4. Promeni tekst poslednje znamenitosti. Broj elemenata ne piši ručno, nego ga izračunaj preko `length`.
+5. Sakrij obe napomene (petlja i `display`).
