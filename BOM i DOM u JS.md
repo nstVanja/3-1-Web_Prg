@@ -19,22 +19,7 @@ Sve u velikom okviru pripada objektu `window`. Označeni deo, `document`, jeste 
 
 DOM je deo BOM-a: objekat `document` nalazi se u objektu `window`. Zato je `window.document` isto što i `document`.
 
-## 2. Kako radimo: konzola pregledača
-
-**U ovoj lekciji JavaScript kucamo u konzoli pregledača i odmah vidimo rezultat.**
-
-1. Otvori stranicu i pritisni F12 (ili desni klik → Inspect / Pregledaj).
-2. Izaberi karticu Console.
-3. Otkucaj naredbu i pritisni Enter. Rezultat se odmah ispiše.
-4. Strelicom ↑ vraćaš prethodnu naredbu, pa ne moraš sve da kucaš ponovo.
-
-U konzoli je dovoljno da napišeš `document.title` i vrednost se ispiše. Kad isti kod pišeš u .js fajlu, rezultat vidiš samo ako koristiš `console.log(document.title)`.
-
-Ako Chrome ne dozvoli da nalepiš kod u konzolu, otkucaj `allow pasting` i pritisni Enter.
-
-**Zapamti:** promene napravljene iz konzole su privremene. Kad osvežiš stranicu (F5), sve je opet kao u HTML fajlu.
-
-## 3. BOM: rad sa prozorom pregledača
+## 2. BOM: rad sa prozorom pregledača
 
 **Sve što se tiče prozora pregledača nalazi se u objektu `window`.** U njemu su i objekti `location`, `history`, `navigator` i `screen`.
 
@@ -69,7 +54,7 @@ alert("Zdravo, " + ime + "!");
 const godina = prompt("Koje godine si rođen?");
 ```
 
-## 4. DOM: stranica kao stablo
+## 3. DOM: stranica kao stablo
 
 **DOM (Document Object Model) je stablo objekata koje pregledač napravi od HTML-a stranice.** Na ekranu se uvek prikazuje DOM, a ne HTML fajl. Kad JavaScript promeni DOM, promena se odmah vidi.
 
