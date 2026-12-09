@@ -6,7 +6,7 @@ Web programiranje · 3. razred, smer IT · Nov 26, 2026 · @Vanja
 
 **JavaScript u pregledaču radi sa dve stvari: sa prozorom pregledača (BOM) i sa stranicom koja se u njemu prikazuje (DOM).**
 
-&#91;![StabloDom](objekti u prozoru pregledača.png)
+&#91;![StabloDom](objektiProzorBrowser.png)
 
 Sve u velikom okviru pripada objektu `window`. Označeni deo, `document`, jeste DOM.
 
