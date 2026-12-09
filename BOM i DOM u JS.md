@@ -80,9 +80,9 @@ Svaki tag postaje objekat (element), a tag napisan unutar drugog taga postaje nj
 
 DOM stablo primera · 6 nivoa
 
-Uvlačenje u kodu odgovara nivoima u stablu. Tekst unutar taga je poseban, tekstualni čvor (isprekidani okvir).
+Uvlačenje u kodu odgovara nivoima u stablu. 
 
-## 5. Pronalaženje elemenata po id-u i klasi
+## 4. Pronalaženje elemenata po id-u i klasi
 
 **Pre nego što promeniš element, moraš da ga pronađeš.** Za početak učimo dva načina: po id-u i po klasi.
 
