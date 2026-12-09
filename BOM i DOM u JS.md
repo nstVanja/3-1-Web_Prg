@@ -238,7 +238,7 @@ Napravi folder `dom` i u njemu fajl `index.html`, zatim otvori `index.html` u pr
 
 ## 8. Zadaci za vežbu
 
-### Vežba 1 — DOM u konzoli
+### Vežba 1 - DOM u konzoli
 
 Napravi fajl `vezba.html`, otvori ga u pregledaču i zadatke rešavaj u konzoli.
 
